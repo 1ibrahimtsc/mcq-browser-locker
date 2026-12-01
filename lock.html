@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unlock Browser</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <h2>🔐 প্রশ্নের উত্তর দিয়ে ব্রাউজার আনলক করুন</h2>
+    <p id="budget"></p>
+    <p class="hint" id="hint"></p>
+
+    <!-- প্রশ্ন -->
+    <section id="quizView" hidden>
+      <div class="progress"><div id="progressFill"></div></div>
+      <div id="qMeta"></div>
+      <div class="qrow">
+        <div id="qText"></div>
+        <button id="speakQ" class="speak" type="button" hidden>🔊</button>
+      </div>
+      <div id="options"></div>
+      <button id="nextBtn" type="button" disabled>পরবর্তী ➡️</button>
+      <p id="waitNote"></p>
+    </section>
+
+    <!-- ফলাফল ও সংশোধন -->
+    <section id="resultView" hidden>
+      <h3 id="resultTitle"></h3>
+      <div id="scoreLine"></div>
+      <div id="subjectLine"></div>
+      <div id="reviewList"></div>
+      <button id="actionBtn" type="button" disabled></button>
+      <p id="actionNote"></p>
+    </section>
+
+    <!-- বার্তা / বিরতি / সীমা শেষ -->
+    <section id="noticeView" hidden>
+      <p id="noticeText"></p>
+      <p id="noticeTimer"></p>
+    </section>
+  </body>
+</html>

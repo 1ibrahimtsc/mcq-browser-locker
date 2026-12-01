@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Browser Locker: অগ্রগতি ও প্রশ্ন</title>
+    <style>
+      body { font-family: sans-serif; max-width: 960px; margin: 20px auto; padding: 0 16px; background: #f3f4f6; font-size: 17px; }
+      h1 { margin-bottom: 4px; }
+      h2 { margin-top: 32px; border-bottom: 2px solid #d1d5db; padding-bottom: 4px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+      .stat { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; text-align: center; }
+      .stat b { display: block; font-size: 28px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { border: 1px solid #d1d5db; padding: 6px 10px; text-align: left; }
+      th { background: #e5e7eb; }
+      .bar { background: #e5e7eb; border-radius: 4px; height: 14px; overflow: hidden; min-width: 120px; }
+      .bar > div { background: #16a34a; height: 100%; }
+      .low > div { background: #dc2626; }
+      .mid > div { background: #f59e0b; }
+      .trend { display: flex; align-items: flex-end; gap: 4px; height: 100px; background: #fff; border: 1px solid #d1d5db; padding: 6px; border-radius: 8px; }
+      .trend div { flex: 1; background: #16a34a; min-width: 8px; border-radius: 3px 3px 0 0; }
+      .trend div.fail { background: #dc2626; }
+      label { display: block; margin-top: 8px; font-weight: bold; }
+      input[type="text"], textarea, select { width: 100%; box-sizing: border-box; padding: 6px; font-size: 16px; }
+      textarea { min-height: 120px; font-family: monospace; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      button { padding: 8px 16px; font-size: 16px; margin-top: 10px; margin-right: 6px; cursor: pointer; }
+      .danger { background: #fee2e2; border: 1px solid #dc2626; }
+      #msg { font-weight: bold; margin-top: 10px; }
+      .muted { color: #6b7280; font-size: 15px; }
+      pre { background: #fff; border: 1px solid #d1d5db; padding: 10px; overflow-x: auto; font-size: 14px; }
+      .x { padding: 0 8px; margin: 0; }
+    </style>
+        <script defer src="questions.js"></script>
+    <script defer src="options.js"></script>
+  </head>
+  <body>
+    <h1>📊 অগ্রগতি ও প্রশ্ন ব্যবস্থাপনা</h1>
+    <p class="muted">এই পাতাটি শুধু ব্রাউজার আনলক থাকা অবস্থায় খোলা যায়।</p>
+
+    <h2>সারসংক্ষেপ</h2>
+    <div class="grid" id="summary"></div>
+
+    <h2>বিষয়ভিত্তিক সঠিকতা</h2>
+    <table id="subjectTable"></table>
+
+    <h2>সাম্প্রতিক কুইজের স্কোর</h2>
+    <div class="trend" id="trend"></div>
+    <br />
+    <table id="historyTable"></table>
+
+    <h2>সবচেয়ে দুর্বল ১০টি প্রশ্ন</h2>
+    <table id="weakTable"></table>
+
+    <h2>নতুন প্রশ্ন যোগ করুন</h2>
+    <div class="row2">
+      <div>
+        <label for="fSubject">বিষয়</label>
+        <select id="fSubject">
+          <option value="bn">বাংলা</option>
+          <option value="en">English</option>
+          <option value="math">গণিত</option>
+          <option value="sci">বিজ্ঞান</option>
+        </select>
+      </div>
+      <div>
+        <label for="fCorrect">সঠিক উত্তর কোন অপশন?</label>
+        <select id="fCorrect">
+          <option value="0">অপশন ১</option>
+          <option value="1">অপশন ২</option>
+          <option value="2">অপশন ৩</option>
+          <option value="3">অপশন ৪</option>
+        </select>
+      </div>
+    </div>
+    <label for="fQ">প্রশ্ন</label>
+    <input type="text" id="fQ" />
+    <div class="row2">
+      <div><label for="fO0">অপশন ১</label><input type="text" id="fO0" /></div>
+      <div><label for="fO1">অপশন ২</label><input type="text" id="fO1" /></div>
+      <div><label for="fO2">অপশন ৩</label><input type="text" id="fO2" /></div>
+      <div><label for="fO3">অপশন ৪</label><input type="text" id="fO3" /></div>
+    </div>
+    <label for="fExp">ব্যাখ্যা (ভুল হলে দেখানো হবে)</label>
+    <input type="text" id="fExp" />
+    <label for="fType">টাইপ করার শব্দ (ঐচ্ছিক, একটি শব্দ)</label>
+    <input type="text" id="fType" />
+    <button id="addBtn">➕ প্রশ্ন যোগ করুন</button>
+
+    <h2>JSON দিয়ে অনেক প্রশ্ন একসাথে</h2>
+    <p class="muted">
+      subject: bn / en / math / sci · answer: সঠিক অপশনের ক্রম, <b>০ থেকে শুরু</b> (০ = প্রথম অপশন)
+    </p>
+    <pre>[
+  {
+    "subject": "math",
+    "q": "৮ × ৭ = কত?",
+    "options": ["৪৮", "৫৬", "৬৪", "৭২"],
+    "answer": 1,
+    "explanation": "৮ × ৭ = ৫৬",
+    "typeWord": ""
+  }
+]</pre>
+    <textarea id="jsonBox" placeholder="এখানে JSON পেস্ট করুন"></textarea>
+    <input type="file" id="jsonFile" accept=".json,application/json" />
+    <br />
+    <button id="importBtn">📥 ইমপোর্ট</button>
+    <button id="exportBtn">📤 আমার যোগ করা প্রশ্ন এক্সপোর্ট</button>
+
+    <h2>আমার যোগ করা প্রশ্ন</h2>
+    <div id="customInfo" class="muted"></div>
+    <table id="customTable"></table>
+    <button id="clearCustomBtn" class="danger">🗑️ সব কাস্টম প্রশ্ন মুছুন</button>
+
+    <h2>পরিসংখ্যান রিসেট</h2>
+    <button id="resetStatsBtn" class="danger">♻️ ইতিহাস ও দুর্বল-প্রশ্ন তথ্য মুছুন</button>
+
+    <div id="msg"></div>
+  </body>
+</html>

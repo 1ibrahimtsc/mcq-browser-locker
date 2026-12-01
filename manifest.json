@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "MCQ Browser Locker",
+  "version": "3.0",
+  "description": "Answer quiz questions (80% to pass) to unlock browsing for a limited time.",
+  "permissions": ["storage", "tabs", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
