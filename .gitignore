@@ -1,0 +1,30 @@
+# ---------- Dependencies ----------
+node_modules/
+
+# ---------- Extension packaging ----------
+# Chrome extension private key: never commit this
+*.pem
+*.crx
+*.zip
+
+# ---------- Logs ----------
+*.log
+npm-debug.log*
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Editors ----------
+.vscode/
+.idea/
+*.swp
+
+# ---------- Scratch files ----------
+# Local test file, not part of the extension (remove this line to track it)
+code-test.jsx
