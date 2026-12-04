@@ -1,10 +1,10 @@
 importScripts("words.js", "questions.js", "quiz.js");
 
 // ================== সময় কনফিগ (এখানেই বদলান) ==================
-const LOCK_INTERVAL_MS = 10 * 60 * 1000; // পাস করার পর কতক্ষণ ব্রাউজ করা যাবে
-const DAILY_LIMIT_MIN = 60;              // দিনে মোট কত মিনিট (60 বা 80)
+const LOCK_INTERVAL_MS = 30 * 60 * 1000; // পাস করার পর কতক্ষণ ব্রাউজ করা যাবে
+const DAILY_LIMIT_MIN = 90;              // দিনে মোট কত মিনিট (60 বা 80)
 const RESET_HOUR = 0;                    // দিন কখন শুরু (0 = মধ্যরাত, 4 = ভোর ৪টা)
-const SESSION_MAX_AGE_MS = 60 * 60 * 1000; // অসমাপ্ত কুইজ কতক্ষণ মনে রাখবে
+const SESSION_MAX_AGE_MS = 90 * 60 * 1000; // অসমাপ্ত কুইজ কতক্ষণ মনে রাখবে
 const ALARM_NAME = "relockCheck";
 const ALARM_PERIOD_MIN = 0.5;
 
